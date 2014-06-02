@@ -104,8 +104,8 @@ Output will always be in one of UTF-8, UTF-16 or UTF-32. You can specify what yo
 | `\t` | tabulator | |
 | `\`_`c`_ | terminal | the character _`c`_ (must be no digit or any of `n`, `r`, `t`) |
 | `[123a-f]` | character class | generates every character in the class exactly once |
-| `(`_`re1`_`\|`_`re2`_`)` | alternative | creates all values which match `_re1_`, then creates all values which match `_re2_` |
+| `(`_`re1`_<code>&#124;</code>_`re2`_`)` | alternative | creates all values which match `_re1_`, then creates all values which match `_re2_` |
 | _`re1 re2`_ | compound| creates all values which match `_re1_` and combines them with all values which match `_re2_`, one by one |
 | _`re`_`{`_`m`_`,` _`n`_`}` | quantifier | creates all values which match `_re_`, and combines them together at least `_m_` times and at most `_n_` times ||
 | `\0` | pipe reference | will be replaced with the respective line of input. input can be either a file (specified with `-f wordlist.txt` or  pipe (specified with `-f -`). Using this, one can do something like this: `rexgen -f htmltags.txt '<(\0) id="[0-9]">xyz</\1>'`. The pipe reference `\0` can appear multiple times in a regular expression, you do not need to create a capturing group: `rexgen -f htmltags.txt '<\0 id="[0-9]">xyz</\0>'` does also work. |
-| `\`_`n`_ | back reference | will be replaced by the value created with the _n_ th (with 1<=_n_<=9) opened alternative/group; e.g. `<(script|link|embed|object)>xyz</\1>` creates the results `<script>xyz</script>`, `<link>xyz</link>`, `<embed>xyz</embed>` and `<object>xyz</object>` |
+| `\`_`n`_ | back reference | will be replaced by the value created with the _n_ th (with 1<=_n_<=9) opened alternative/group; e.g. <code><(script&#124;link&#124;embed&#124;object)>xyz</\1></code> creates the results `<script>xyz</script>`, `<link>xyz</link>`, `<embed>xyz</embed>` and `<object>xyz</object>` |
