@@ -58,14 +58,6 @@ end
 
 # Which parameters are supported?
 
-The Lua-Script above currently supports the following parameters
-
-| Parameter | Meaning | Behaviour |
-|-----------|---------|-----------|
-| -i | ignore case | create all variants of uppercase and lowercase, e.g. the regex `moo` would create the values `moo`, `Moo`, `mOo`, `MOo`, `moO`, `MoO`, `mOO` and `MOO` |
-
-As you can see, the documented parameters are supported by the library itself. The Lua scripts simply forwards the parameters to librexgen.
-
 The native frontend supports the following parameters
 
 | Parameter | Meaning | Behaviour |
